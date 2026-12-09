@@ -33,7 +33,7 @@ const monthlyWishes = [
   'Anh chúc em một tháng Chín nhiều tin vui. Mong có hôm tan làm, em bước ra ngoài gặp đúng một buổi chiều mát rượi.',
   'Chúc em luôn có thời gian cho những điều khiến mắt em sáng lên. Anh thích nhất lúc nghe em kể say sưa về điều em yêu.',
   'Anh chúc em bình yên cả trong những ngày nhiều việc. Mong cuối ngày em luôn có một chỗ để tựa vai và kể anh nghe mọi chuyện.',
-  'Kim Chi ơi, anh chúc em một tháng Mười Hai thật ấm. Mong tối ngày 9, khi em mở lá thư này, em thấy như anh đang ngồi ngay bên cạnh. Thương em!'
+  'Kem Cheese ơi, anh chúc em một tháng Mười Hai thật ấm. Mong tối ngày 9, khi em mở lá thư này, em thấy như anh đang ngồi ngay bên cạnh. Thương em!'
 ];
 const startFireworks = createFireworks(byId('letter-sky'), byId('letter'));
 function showFlower(canvas, date) {
