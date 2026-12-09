@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7f1"><title>Tháng nào cũng thương · Mylove</title>
+<link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#top"><span class="heart">♥</span> Mylove<span class="period">.</span></a><nav><a href="#letters">Hộp thư</a><button id="settings">Cá nhân hóa</button></nav></div></header>
+<main id="top">
+<section class="hero"><div class="intro"><p class="eyebrow"><i></i> NHẬT KÝ TÌNH YÊU</p><h1>Tháng nào<br><em>cũng thương.</em></h1><p class="lead">Mỗi tháng một lá thư, để những điều nhỏ xíu<br class="wide"> của đôi mình luôn có một nơi để nhớ.</p><button class="primary" id="open-current"><span aria-hidden="true">✉</span> Mở thư tháng này</button></div>
+<div class="still" aria-hidden="true"><div class="note"><span>Gửi người thương,</span><div class="ink"></div><div class="ink short"></div></div><div class="envelope"><div class="stamp"><b>♥</b><small>MYLOVE</small></div><div class="postmark">BƯU ĐIỆN<br>♡<br>TÌNH YÊU</div><div class="waves">∿∿∿<br>∿∿∿</div><div class="address">Gửi cậu,</div><div class="line"></div><div class="line two"></div><small class="air">PAR AVION</small></div></div></section>
+<section class="calendar" aria-label="Lịch kỷ niệm"><span class="calicon" aria-hidden="true">♡</span><div><small>NGÀY ĐẦU BÊN NHAU</small><strong id="start-label"></strong></div><div><small>ĐÃ BÊN NHAU</small><strong id="elapsed"></strong></div><div><small>KỶ NIỆM TIẾP THEO</small><strong id="next"></strong></div></section>
+<section id="letters"><div class="sectionhead"><div><p class="eyebrow"><i></i> NHỮNG LÁ THƯ</p><h2>Hộp thư của đôi mình</h2></div><div class="pager"><button aria-label="Xem các tháng cũ hơn" id="older">‹</button><button aria-label="Xem các tháng mới hơn" id="newer">›</button></div></div><div id="cards"></div></section>
+</main>
+<footer><span>Mylove.</span><span>Viết bằng thương yêu ♡</span></footer>
+<dialog id="setup" aria-labelledby="setup-title"><form id="setting-form"><button class="close" type="button" aria-label="Đóng">×</button><p class="eyebrow">MYLOVE</p><h2 id="setup-title">Ngày của đôi mình</h2><label>Ngày bắt đầu yêu<input type="date" required id="start"></label><p class="hint">Ngày và thư của bạn được lưu trong trình duyệt trên thiết bị này.</p><button class="primary">Lưu ngày</button></form></dialog>
+<dialog id="letter" aria-labelledby="letter-title"><form id="letter-form"><button class="close" type="button" aria-label="Đóng">×</button><p class="eyebrow" id="letter-date"></p><h2 id="letter-title"></h2><label for="message">Gửi người thương,</label><textarea id="message" rows="7" maxlength="5000" required placeholder="Tháng này, điều mình muốn nhớ nhất là…"></textarea><p class="hint">Bạn có thể viết và lưu lời nhắn riêng cho tháng này trên thiết bị.</p><button class="primary">Lưu lá thư</button></form></dialog><div id="status" role="status"></div>
+</body></html>
