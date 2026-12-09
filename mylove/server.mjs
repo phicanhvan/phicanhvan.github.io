@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
 const assets = new Map([
-  ['index.html', 'text/html'], ['style.css', 'text/css'], ['app.js', 'text/javascript']
+  ['bootstrap-grid.min.css', 'text/css'], ['index.html', 'text/html'], ['style.css', 'text/css'], ['app.js', 'text/javascript']
 ]);
 const port = Number(process.env.PORT || 4173);
 createServer(async (req, res) => {

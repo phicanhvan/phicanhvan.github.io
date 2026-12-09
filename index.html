@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7ee">
-  <meta name="description" content="Một lời chào từ Văn Phi Cảnh và những lá thư dành cho Kim Chi Hokkaido.">
+  <meta name="description" content="Một lời chào từ Văn Phi Cảnh.">
   <title>Văn Phi Cảnh xin chào</title>
+  <link rel="stylesheet" href="./mylove/bootstrap-grid.min.css">
   <style>
     :root {
       --paper: #faf7ee;
@@ -41,29 +42,14 @@
       letter-spacing: -.1em;
       padding-right: .13em;
     }
-    header a { color: inherit; text-underline-offset: .35em; font-size: .93rem; }
-    a:focus-visible { outline: 3px solid var(--rust); outline-offset: 5px; }
     main {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      align-items: center;
-      gap: clamp(2rem, 5vw, 5rem);
+      row-gap: 2.75rem;
       flex: 1;
       padding: clamp(3rem, 8vw, 7rem) 0;
     }
     h1 { margin: 0; font: 400 clamp(3rem, 6.3vw, 6rem)/1.1 var(--serif); letter-spacing: -.055em; }
     h1 em { display: block; color: var(--rust); }
     .greeting { max-width: 31rem; margin: 1.4rem 0 1.85rem; color: #495c52; font-size: 1.08rem; }
-    .button {
-      display: inline-block;
-      padding: .8rem 1.4rem;
-      border-radius: 5px;
-      background: var(--ink);
-      color: #fffdf4;
-      text-decoration: none;
-      font-weight: 550;
-    }
-    .button:hover { background: #35574d; }
     /* A landscape postcard, printed in four bands of colour. */
     figure {
       position: relative;
@@ -114,9 +100,8 @@
     figcaption { padding: .75rem .2rem 0; color: var(--rust); font: italic clamp(1.1rem, 2vw, 1.55rem) var(--serif); }
     footer { padding: 1rem 0 1.3rem; border-top: 1px solid var(--rule); font-size: .88rem; color: #52635a; }
     footer span:last-child { font: italic 1.25rem var(--serif); }
-    @media (max-width: 760px) {
-      main { grid-template-columns: 1fr; gap: 2.75rem; }
-      figure { width: min(96%, 30rem); justify-self: center; }
+    @media (max-width: 767.98px) {
+      figure { width: min(96%, 30rem); margin-inline: auto; }
       h1 { font-size: clamp(3rem, 10vw, 4.8rem); }
     }
   </style>
@@ -125,14 +110,13 @@
   <div class="page">
     <header>
       <div class="identity"><span class="seal" aria-hidden="true">PC</span> Văn Phi Cảnh</div>
-      <a href="./mylove/">Góc kỷ niệm</a>
     </header>
-    <main>
-      <section aria-labelledby="hello">
+    <main class="row g-0 align-items-center">
+      <section class="col-12 col-md-6 pe-md-4" aria-labelledby="hello">
         <h1 id="hello">Văn Phi Cảnh <em>xin chào!</em></h1>
-        <p class="greeting">Cảm ơn bạn đã ghé chơi. Ở đây, mình dành một góc nhỏ cho những lá thư gửi Kim Chi Hokkaido vào ngày 9 mỗi tháng.</p>
-        <a class="button" href="./mylove/#letters">Ghé thăm hộp thư</a>
+        <p class="greeting">Cảm ơn bạn đã ghé chơi.</p>
       </section>
+      <div class="col-12 col-md-6">
       <figure>
         <div class="landscape" role="img" aria-label="Mặt trời màu cam trên những dãy núi xanh nối tiếp nhau">
           <span class="ridge distant"></span>
@@ -141,6 +125,7 @@
         </div>
         <figcaption>Gửi bạn một chút nắng.</figcaption>
       </figure>
+      </div>
     </main>
     <footer><span>Thân mến,</span><span>Phi Cảnh</span></footer>
   </div>
