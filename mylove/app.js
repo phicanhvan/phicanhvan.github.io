@@ -35,15 +35,12 @@ const monthlyWishes = [
   'Anh chúc em bình yên cả trong những ngày nhiều việc. Mong cuối ngày em luôn có một chỗ để tựa vai và kể anh nghe mọi chuyện.',
   'Kim Chi ơi, anh chúc em một tháng Mười Hai thật ấm. Mong tối ngày 9, khi em mở lá thư này, em thấy như anh đang ngồi ngay bên cạnh. Thương em!'
 ];
-const flowers = [
-  ['🌷', 'tulip'], ['🌸', 'anh đào'], ['🌼', 'cúc'],
-  ['🌺', 'dâm bụt'], ['🌻', 'hướng dương'], ['🌹', 'hồng']
-];
-function showFlower(element, date) {
-  const [symbol, name] = flowers[date.getMonth() % flowers.length];
-  element.textContent = symbol;
-  element.setAttribute('role', 'img');
-  element.setAttribute('aria-label', 'Một bông hoa ' + name + ' anh tặng em');
+const startFireworks = createFireworks(byId('letter-sky'), byId('letter'));
+function showFlower(canvas, date) {
+  const month = date.getMonth();
+  paintFlower(canvas, month);
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'Một bông hoa ' + blossoms[month % blossoms.length].name + ' anh tặng em');
 }
 const monthName = date => 'Tháng ' + (date.getMonth() + 1) + ' · ' + date.getFullYear();
 let page = 0;
@@ -70,6 +67,7 @@ function openLetter(date) {
   showFlower(byId('letter-flower'), date);
   byId('message').value = letterText(date);
   byId('letter').showModal();
+  startFireworks();
 }
 function render() {
   const {now, start, span, completed} = dates();
@@ -83,7 +81,8 @@ function render() {
     const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
     const card = document.createElement('button');
     card.className = 'card';
-    const flower = document.createElement('span');
+    const flower = document.createElement('canvas');
+    flower.width = flower.height = 128;
     flower.className = 'card-flower';
     showFlower(flower, date);
     const meta = document.createElement('small');
