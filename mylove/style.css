@@ -9,8 +9,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 104px;
-  width: 132px;
+  height: 160px;
+  width: min(100%, 390px);
   margin-inline: auto;
   pointer-events: none;
 }
@@ -24,19 +24,22 @@
     content: "";
     position: absolute;
     pointer-events: none;
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    box-shadow: 0 -22px #ce9a38, 16px -16px #c15b75, 23px 0 #dc9055,
-                16px 16px #ac6b9f, 0 22px #ce9a38, -16px 16px #c15b75,
-                -23px 0 #dc9055, -16px -16px #ac6b9f;
-    top: 48%;
-    left: 5%;
-    animation: firework-burst 820ms ease-out 180ms both;
+    box-shadow: 0 -50px #ffcb65, 25px -43px #ef929a, 43px -25px #fac588,
+                50px 0 #fa9289, 43px 25px #d299e2, 25px 43px #ffca78,
+                0 50px #ffcb65, -25px 43px #ef929a, -43px 25px #fac588,
+                -50px 0 #fa9289, -43px -25px #d299e2, -25px -43px #ffca78,
+                9px -24px #ffe9ba, 23px 10px #ffb2ac,
+                -9px 24px #ffe9ba, -23px -10px #ffb2ac;
+    top: 47%;
+    left: 26%;
+    animation: firework-burst 1250ms ease-out 180ms both;
   }
   #letter[open] .bloom::after {
     top: 55%;
-    left: 95%;
+    left: 74%;
     animation-delay: 400ms;
     rotate: 20deg;
   }
@@ -48,6 +51,6 @@
 }
 @keyframes firework-burst {
   from { opacity: 0; transform: scale(.08); }
-  22% { opacity: 1; }
+  22%, 68% { opacity: 1; }
   to { opacity: 0; transform: scale(1.28); }
 }

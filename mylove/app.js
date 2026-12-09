@@ -13,10 +13,27 @@ function save(key, value) {
   catch { alert('Trình duyệt chưa cho phép lưu. Hãy sao chép nội dung trước khi đóng.'); return false; }
 }
 const today = () => new Date(new Date().setHours(0, 0, 0, 0));
-const monthlyLetters = [
+const previousMessages = new Set([
   'Anh muốn dành cả buổi chiều nghe em kể chuyện. Kể anh nghe hôm nay có điều gì làm em cười nhé.',
   'Mỗi lần thấy tên em sáng lên trên màn hình, anh lại mỉm cười trước cả khi đọc tin nhắn.',
-  'Tháng này anh muốn cùng em đi dạo một buổi tối, ghé mua món em thích rồi thong thả đi bộ về.'
+  'Tháng này anh muốn cùng em đi dạo một buổi tối, ghé mua món em thích rồi thong thả đi bộ về.',
+  'Mình muốn dành một buổi chiều thật chậm, để nghe cậu kể hết chuyện trong ngày.',
+  'Chỉ cần thấy tên cậu sáng lên trên màn hình, ngày bình thường cũng bỗng dễ thương hơn.',
+  'Tháng này, điều mình mong nhất vẫn là có thêm nhiều ngày bình thường bên cậu.'
+]);
+const monthlyWishes = [
+  'Anh chúc em một năm mới có thật nhiều điều để háo hức. Mong điều đầu tiên em viết vào cuốn lịch mới sẽ sớm thành một kỷ niệm đẹp.',
+  'Chúc em một tháng Hai ngọt như miếng sô-cô-la em thích. Anh mong lúc mở lá thư này, em biết có người đang nhớ em.',
+  'Anh chúc em đủ tự tin để thử điều em vẫn muốn làm. Khi em có tin vui, dù bé xíu, anh cũng muốn là người được nghe em kể.',
+  'Chúc em có một buổi chiều thật thảnh thơi, chọn được cuốn sách hay rồi ngồi đọc đến quên giờ. Anh để dành cho em chiếc ghế cạnh cửa sổ.',
+  'Tháng Năm này, anh chúc em ngủ ngon mỗi tối và sáng dậy thấy lòng nhẹ tênh. Mong ngày bận nhất em vẫn kịp ăn một bữa thật ngon.',
+  'Anh chúc em một mùa hè đầy tiếng cười. Mong mình sớm có một chiều đi ăn kem, để em chọn cả vị của anh.',
+  'Chúc em tháng này gặp lại một người bạn em nhớ, nghe lại một bài hát em thương. Anh mong những niềm vui cũ tìm đến em đúng lúc.',
+  'Tháng Tám là tháng anh quen em. Chúc em mỗi lần nhớ tới ngày 9 đều mỉm cười, như anh mỗi lần nhìn thấy tên em.',
+  'Anh chúc em một tháng Chín nhiều tin vui. Mong có hôm tan làm, em bước ra ngoài gặp đúng một buổi chiều mát rượi.',
+  'Chúc em luôn có thời gian cho những điều khiến mắt em sáng lên. Anh thích nhất lúc nghe em kể say sưa về điều em yêu.',
+  'Anh chúc em bình yên cả trong những ngày nhiều việc. Mong cuối ngày em luôn có một chỗ để tựa vai và kể anh nghe mọi chuyện.',
+  'Kim Chi ơi, anh chúc em một tháng Mười Hai thật ấm. Mong tối ngày 9, khi em mở lá thư này, em thấy như anh đang ngồi ngay bên cạnh. Thương em!'
 ];
 const flowers = [
   ['🌷', 'tulip'], ['🌸', 'anh đào'], ['🌼', 'cúc'],
@@ -42,7 +59,9 @@ function dates() {
   return {now, start, span, completed};
 }
 function letterText(date) {
-  return read('letter.' + iso(date).slice(0, 7)) ?? monthlyLetters[date.getMonth() % monthlyLetters.length];
+  const saved = read('letter.' + iso(date).slice(0, 7));
+  if (saved !== null && !previousMessages.has(saved)) return saved;
+  return monthlyWishes[date.getMonth()];
 }
 function openLetter(date) {
   selected = iso(date).slice(0, 7);
@@ -72,7 +91,7 @@ function render() {
     const title = document.createElement('h3');
     title.textContent = 'Lá thư tháng ' + (date.getMonth() + 1);
     const excerpt = document.createElement('p');
-    excerpt.textContent = letterText(date) || 'Viết đôi dòng cho tháng này…';
+    excerpt.textContent = letterText(date) || 'Viết lời chúc cho em…';
     card.append(meta, flower, title, excerpt);
     card.onclick = () => openLetter(date);
     byId('cards').append(card);
