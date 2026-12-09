@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
 const iso = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
-const format = date => date.toLocaleDateString('vi-VN');
+const format = date => date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 function anniversary(start, months) {
   const last = new Date(start.getFullYear(), start.getMonth() + months + 1, 0);
   return new Date(last.getFullYear(), last.getMonth(), Math.min(start.getDate(), last.getDate()));
@@ -13,7 +13,7 @@ function save(key, value) {
   catch { alert('Trình duyệt chưa cho phép lưu. Bạn có thể sao chép nội dung trước khi đóng.'); return false; }
 }
 const today = () => new Date(new Date().setHours(0, 0, 0, 0));
-const samples = [
+const monthlyLetters = [
   'Mình muốn dành một buổi chiều thật chậm, để nghe cậu kể hết chuyện trong ngày.',
   'Chỉ cần thấy tên cậu sáng lên trên màn hình, ngày bình thường cũng bỗng dễ thương hơn.',
   'Tháng này, điều mình mong nhất vẫn là có thêm nhiều ngày bình thường bên cậu.'
@@ -21,19 +21,18 @@ const samples = [
 const monthName = date => 'Tháng ' + (date.getMonth() + 1) + ' · ' + date.getFullYear();
 let page = 0;
 let selected;
-let demo;
+const startKey = 'phi-canh-kim-chi.start';
 function dates() {
   const now = today();
-  const stored = read('start');
+  const stored = read(startKey);
   const parsed = new Date(stored + 'T00:00:00');
-  demo = !(parsed <= now && iso(parsed) === stored);
-  const start = demo ? anniversary(now, -3) : parsed;
+  const start = parsed <= now && iso(parsed) === stored ? parsed : new Date(2026, 7, 9);
   const span = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth();
   const completed = span - Number(anniversary(start, span) > now);
   return {now, start, span, completed};
 }
 function letterText(date) {
-  return read('letter.' + iso(date).slice(0, 7)) ?? (demo ? samples[date.getMonth() % samples.length] : '');
+  return read('letter.' + iso(date).slice(0, 7)) ?? monthlyLetters[date.getMonth() % monthlyLetters.length];
 }
 function openLetter(date) {
   selected = iso(date).slice(0, 7);
@@ -44,7 +43,7 @@ function openLetter(date) {
 }
 function render() {
   const {now, start, span, completed} = dates();
-  byId('start-label').textContent = format(start) + (demo ? ' (mẫu)' : '');
+  byId('start-label').textContent = format(start);
   byId('elapsed').textContent = completed + ' tháng';
   byId('next').textContent = format(anniversary(start, completed + 1));
   page = Math.min(page, Math.floor(span / 3));
@@ -74,7 +73,7 @@ byId('settings').onclick = () => {
   byId('start').value = iso(dates().start);
   byId('setup').showModal();
 };
-byId('open-current').onclick = () => { dates(); openLetter(today()); };
+byId('open-current').onclick = () => openLetter(today());
 byId('older').onclick = () => { page++; render(); };
 byId('newer').onclick = () => { page--; render(); };
 let noticeTimer;
@@ -87,7 +86,7 @@ function confirmSaved(dialog, message) {
 }
 byId('setting-form').onsubmit = event => {
   event.preventDefault();
-  if (save('start', byId('start').value)) {
+  if (save(startKey, byId('start').value)) {
     page = 0;
     confirmSaved('setup', 'Đã lưu ngày của đôi mình.');
   }
