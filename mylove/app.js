@@ -36,11 +36,12 @@ const monthlyWishes = [
   'Kem Cheese ơi, anh chúc em một tháng Mười Hai thật ấm. Mong tối ngày 9, khi em mở lá thư này, em thấy như anh đang ngồi ngay bên cạnh. Thương em!'
 ];
 const startFireworks = createFireworks(byId('letter-sky'), byId('letter'));
-function showFlower(canvas, date) {
+const flowerNames = ['Hoa hồng trắng', 'Hoa hồng', 'Hoa tulip', 'Hoa cúc', 'Hoa ly', 'Hoa sen',
+  'Hoa súng', 'Hoa tulip', 'Bồ công anh', 'Hoa cúc', 'Hoa ly', 'Hoa hồng đỏ'];
+function showFlower(image, date) {
   const month = date.getMonth();
-  paintFlower(canvas, month);
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Một bông hoa ' + blossoms[month % blossoms.length].name + ' anh tặng em');
+  image.src = month === 11 ? './garden-rose.png' : './flowers/' + String(month + 1).padStart(2, '0') + '.png';
+  image.alt = flowerNames[month] + ' anh tặng em';
 }
 const monthName = date => 'Tháng ' + (date.getMonth() + 1) + ' · ' + date.getFullYear();
 let page = 0;
@@ -81,7 +82,7 @@ function render() {
     const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
     const card = document.createElement('button');
     card.className = 'card';
-    const flower = document.createElement('canvas');
+    const flower = document.createElement('img');
     flower.width = flower.height = 128;
     flower.className = 'card-flower';
     showFlower(flower, date);
