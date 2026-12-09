@@ -10,14 +10,24 @@ function read(key) {
 }
 function save(key, value) {
   try { localStorage.setItem('mylove.' + key, value); return true; }
-  catch { alert('Trình duyệt chưa cho phép lưu. Bạn có thể sao chép nội dung trước khi đóng.'); return false; }
+  catch { alert('Trình duyệt chưa cho phép lưu. Hãy sao chép nội dung trước khi đóng.'); return false; }
 }
 const today = () => new Date(new Date().setHours(0, 0, 0, 0));
 const monthlyLetters = [
-  'Mình muốn dành một buổi chiều thật chậm, để nghe cậu kể hết chuyện trong ngày.',
-  'Chỉ cần thấy tên cậu sáng lên trên màn hình, ngày bình thường cũng bỗng dễ thương hơn.',
-  'Tháng này, điều mình mong nhất vẫn là có thêm nhiều ngày bình thường bên cậu.'
+  'Anh muốn dành cả buổi chiều nghe em kể chuyện. Kể anh nghe hôm nay có điều gì làm em cười nhé.',
+  'Mỗi lần thấy tên em sáng lên trên màn hình, anh lại mỉm cười trước cả khi đọc tin nhắn.',
+  'Tháng này anh muốn cùng em đi dạo một buổi tối, ghé mua món em thích rồi thong thả đi bộ về.'
 ];
+const flowers = [
+  ['🌷', 'tulip'], ['🌸', 'anh đào'], ['🌼', 'cúc'],
+  ['🌺', 'dâm bụt'], ['🌻', 'hướng dương'], ['🌹', 'hồng']
+];
+function showFlower(element, date) {
+  const [symbol, name] = flowers[date.getMonth() % flowers.length];
+  element.textContent = symbol;
+  element.setAttribute('role', 'img');
+  element.setAttribute('aria-label', 'Một bông hoa ' + name + ' anh tặng em');
+}
 const monthName = date => 'Tháng ' + (date.getMonth() + 1) + ' · ' + date.getFullYear();
 let page = 0;
 let selected;
@@ -38,6 +48,7 @@ function openLetter(date) {
   selected = iso(date).slice(0, 7);
   byId('letter-date').textContent = monthName(date).toLocaleUpperCase('vi');
   byId('letter-title').textContent = 'Lá thư tháng ' + (date.getMonth() + 1);
+  showFlower(byId('letter-flower'), date);
   byId('message').value = letterText(date);
   byId('letter').showModal();
 }
@@ -45,7 +56,6 @@ function render() {
   const {now, start, span, completed} = dates();
   byId('start-label').textContent = format(start);
   byId('elapsed').textContent = completed + ' tháng';
-  byId('next').textContent = format(anniversary(start, completed + 1));
   page = Math.min(page, Math.floor(span / 3));
   byId('older').disabled = (page + 1) * 3 > span;
   byId('newer').disabled = page === 0;
@@ -54,16 +64,16 @@ function render() {
     const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
     const card = document.createElement('button');
     card.className = 'card';
-    const stamp = document.createElement('b');
-    stamp.textContent = '✉';
-    stamp.setAttribute('aria-hidden', 'true');
+    const flower = document.createElement('span');
+    flower.className = 'card-flower';
+    showFlower(flower, date);
     const meta = document.createElement('small');
     meta.textContent = monthName(date).toLocaleUpperCase('vi');
     const title = document.createElement('h3');
     title.textContent = 'Lá thư tháng ' + (date.getMonth() + 1);
     const excerpt = document.createElement('p');
     excerpt.textContent = letterText(date) || 'Viết đôi dòng cho tháng này…';
-    card.append(meta, stamp, title, excerpt);
+    card.append(meta, flower, title, excerpt);
     card.onclick = () => openLetter(date);
     byId('cards').append(card);
   }
@@ -88,7 +98,7 @@ byId('setting-form').onsubmit = event => {
   event.preventDefault();
   if (save(startKey, byId('start').value)) {
     page = 0;
-    confirmSaved('setup', 'Đã lưu ngày của đôi mình.');
+    confirmSaved('setup', 'Đã lưu ngày quen nhau.');
   }
 };
 byId('letter-form').onsubmit = event => {
