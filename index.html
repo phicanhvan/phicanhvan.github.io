@@ -3,26 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Xin chào</title>
+  <meta name="theme-color" content="#faf7ee">
+  <meta name="description" content="Một lời chào từ Văn Phi Cảnh và những lá thư dành cho Kim Chi Hokkaido.">
+  <title>Văn Phi Cảnh xin chào</title>
   <style>
-    body {
-      margin: 0;
+    :root {
+      --paper: #faf7ee;
+      --ink: #233e37;
+      --rust: #a94a32;
+      --rule: #c9c9b8;
+      --serif: "Baskervville", Georgia, "Times New Roman", serif;
+      font: 100%/1.6 "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .page {
+      width: min(88%, 1200px);
+      min-height: 100vh;
       min-height: 100svh;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    header { padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+    .identity { display: flex; align-items: center; gap: .7rem; font: 600 1.16rem var(--serif); }
+    .seal {
       display: grid;
       place-items: center;
-      background: #faf7f1;
-      color: #923943;
-      font-family: "Playfair Display", Georgia, serif;
+      width: 2.45rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font: italic 1.2rem var(--serif);
+      letter-spacing: -.1em;
+      padding-right: .13em;
     }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(3rem, 10vw, 7rem);
-      font-weight: 400;
+    header a { color: inherit; text-underline-offset: .35em; font-size: .93rem; }
+    a:focus-visible { outline: 3px solid var(--rust); outline-offset: 5px; }
+    main {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      flex: 1;
+      padding: clamp(3rem, 8vw, 7rem) 0;
+    }
+    h1 { margin: 0; font: 400 clamp(3rem, 6.3vw, 6rem)/1.1 var(--serif); letter-spacing: -.055em; }
+    h1 em { display: block; color: var(--rust); }
+    .greeting { max-width: 31rem; margin: 1.4rem 0 1.85rem; color: #495c52; font-size: 1.08rem; }
+    .button {
+      display: inline-block;
+      padding: .8rem 1.4rem;
+      border-radius: 5px;
+      background: var(--ink);
+      color: #fffdf4;
+      text-decoration: none;
+      font-weight: 550;
+    }
+    .button:hover { background: #35574d; }
+    /* A landscape postcard, printed in four bands of colour. */
+    figure {
+      position: relative;
+      margin: 0 2% 0 0;
+      padding: clamp(.7rem, 1.7vw, 1.3rem);
+      background: #fffdf5;
+      border: 1px solid #d9d3bd;
+      box-shadow: 5px 10px 0 #e5e0d0;
+      transform: rotate(2deg);
+    }
+    .landscape {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 1.48;
+      background: linear-gradient(#e4d8b4, #ffdf9e);
+    }
+    .landscape::before {
+      content: "";
+      position: absolute;
+      width: 23%;
+      aspect-ratio: 1;
+      right: 17%;
+      top: 12%;
+      border-radius: 50%;
+      background: #cb623e;
+    }
+    .ridge { position: absolute; inset: 0; }
+    .distant {
+      background: #9ca998;
+      clip-path: polygon(0 51%, 12% 44%, 18% 47%, 29% 36%, 34% 37%, 42% 29%, 58% 44%, 64% 43%, 73% 52%, 88% 39%, 100% 43%, 100% 100%, 0 100%);
+    }
+    .middle {
+      background: #618779;
+      clip-path: polygon(0 62%, 18% 51%, 25% 52%, 36% 62%, 49% 66%, 55% 64%, 72% 49%, 80% 47%, 91% 37%, 100% 40%, 100% 100%, 0 100%);
+    }
+    .near {
+      background: repeating-linear-gradient(-20deg, #365d50 0 5px, #375f52 5px 7px);
+      clip-path: polygon(0 62%, 14% 66%, 28% 77%, 38% 79%, 52% 76%, 70% 68%, 81% 66%, 100% 52%, 100% 100%, 0 100%);
+    }
+    .landscape::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      background: radial-gradient(#364b40 .65px, transparent .9px) 0 0 / 3px 3px;
+    }
+    figcaption { padding: .75rem .2rem 0; color: var(--rust); font: italic clamp(1.1rem, 2vw, 1.55rem) var(--serif); }
+    footer { padding: 1rem 0 1.3rem; border-top: 1px solid var(--rule); font-size: .88rem; color: #52635a; }
+    footer span:last-child { font: italic 1.25rem var(--serif); }
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; gap: 2.75rem; }
+      figure { width: min(96%, 30rem); justify-self: center; }
+      h1 { font-size: clamp(3rem, 10vw, 4.8rem); }
     }
   </style>
 </head>
 <body>
-  <main><h1>Xin chào</h1></main>
+  <div class="page">
+    <header>
+      <div class="identity"><span class="seal" aria-hidden="true">PC</span> Văn Phi Cảnh</div>
+      <a href="./mylove/">Góc kỷ niệm</a>
+    </header>
+    <main>
+      <section aria-labelledby="hello">
+        <h1 id="hello">Văn Phi Cảnh <em>xin chào!</em></h1>
+        <p class="greeting">Cảm ơn bạn đã ghé chơi. Ở đây, mình dành một góc nhỏ cho những lá thư gửi Kim Chi Hokkaido vào ngày 9 mỗi tháng.</p>
+        <a class="button" href="./mylove/#letters">Ghé thăm hộp thư</a>
+      </section>
+      <figure>
+        <div class="landscape" role="img" aria-label="Mặt trời màu cam trên những dãy núi xanh nối tiếp nhau">
+          <span class="ridge distant"></span>
+          <span class="ridge middle"></span>
+          <span class="ridge near"></span>
+        </div>
+        <figcaption>Gửi bạn một chút nắng.</figcaption>
+      </figure>
+    </main>
+    <footer><span>Thân mến,</span><span>Phi Cảnh</span></footer>
+  </div>
 </body>
 </html>
