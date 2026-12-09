@@ -78,11 +78,6 @@ function render() {
     byId('cards').append(card);
   }
 }
-byId('settings').onclick = () => {
-  byId('start').max = iso(today());
-  byId('start').value = iso(dates().start);
-  byId('setup').showModal();
-};
 byId('open-current').onclick = () => openLetter(today());
 byId('older').onclick = () => { page++; render(); };
 byId('newer').onclick = () => { page--; render(); };
@@ -94,13 +89,6 @@ function confirmSaved(dialog, message) {
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => { byId('status').textContent = ''; }, 2600);
 }
-byId('setting-form').onsubmit = event => {
-  event.preventDefault();
-  if (save(startKey, byId('start').value)) {
-    page = 0;
-    confirmSaved('setup', 'Đã lưu ngày quen nhau.');
-  }
-};
 byId('letter-form').onsubmit = event => {
   event.preventDefault();
   if (save('letter.' + selected, byId('message').value)) confirmSaved('letter', 'Đã lưu lá thư.');
