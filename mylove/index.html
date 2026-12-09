@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7f1"><title>Phi Cảnh gửi Kim Chi Hokkaido · Tháng nào cũng thương</title>
-<link rel="stylesheet" href="./style.css?v=bloom"><script defer src="./app.js?v=letters"></script>
+<link rel="stylesheet" href="./style.css?v=letter-bloom"><script defer src="./app.js?v=letters"></script>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="#top"><span class="heart">♥</span> Mylove<span class="period">.</span></a><nav><a href="#letters">Hộp thư</a></nav></div></header>
@@ -14,5 +14,16 @@
 <section id="letters"><div class="sectionhead"><div><p class="eyebrow"><i></i> NHỮNG LÁ THƯ</p><h2>Anh gửi em -Kim Chi Hokkaido</h2></div><div class="pager"><button aria-label="Xem các tháng cũ hơn" id="older">‹</button><button aria-label="Xem các tháng mới hơn" id="newer">›</button></div></div><div id="cards"></div></section>
 </main>
 <footer><span>Mylove.</span><span>Thương em, Phi Cảnh ♡</span></footer>
-<dialog id="letter" aria-labelledby="letter-title"><form id="letter-form"><button class="close" type="button" aria-label="Đóng">×</button><p class="eyebrow" id="letter-date"></p><div class="letter-heading"><h2 id="letter-title"></h2><span class="bloom"><span id="letter-flower" role="img"></span></span></div><label for="message">Gửi em, Kim Chi Hokkaido,</label><textarea id="message" rows="7" maxlength="5000" required placeholder="Tháng này, điều anh muốn nhớ nhất là…"></textarea><p class="hint">Lá thư này được lưu trong trình duyệt trên thiết bị.</p><button class="primary">Lưu lá thư</button></form></dialog><div id="status" role="status"></div>
+<dialog id="letter" aria-labelledby="letter-title">
+  <div class="bloom"><span id="letter-flower" role="img"></span></div>
+  <form id="letter-form">
+    <button class="close" type="button" aria-label="Đóng">×</button>
+    <p class="eyebrow" id="letter-date"></p>
+    <h2 id="letter-title"></h2>
+    <label for="message">Gửi em, Kim Chi Hokkaido,</label>
+    <textarea id="message" rows="7" maxlength="5000" required placeholder="Tháng này, điều anh muốn nhớ nhất là…"></textarea>
+    <button class="primary" type="submit">Yêu thương nhiều</button>
+  </form>
+</dialog>
+<div id="status" role="status"></div>
 </body></html>
