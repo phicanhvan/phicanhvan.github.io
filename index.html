@@ -1,133 +1,260 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf7ee">
-  <meta name="description" content="Một lời chào từ Văn Phi Cảnh.">
-  <title>Xin Chào!</title>
-  <link rel="stylesheet" href="./mylove/bootstrap-grid.min.css">
-  <style>
-    :root {
-      --paper: #faf7ee;
-      --ink: #233e37;
-      --rust: #a94a32;
-      --rule: #c9c9b8;
-      --serif: "Baskervville", Georgia, "Times New Roman", serif;
-      font: 100%/1.6 "DM Sans", system-ui, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    .page {
-      width: min(88%, 1200px);
-      min-height: 100vh;
-      min-height: 100svh;
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-    }
-    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    header { padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
-    .identity { display: flex; align-items: center; gap: .7rem; font: 600 1.16rem var(--serif); }
-    .seal {
-      display: grid;
-      place-items: center;
-      width: 2.45rem;
-      aspect-ratio: 1;
-      border: 1px solid var(--ink);
-      border-radius: 50%;
-      font: italic 1.2rem var(--serif);
-      letter-spacing: -.1em;
-      padding-right: .13em;
-    }
-    main {
-      row-gap: 2.75rem;
-      flex: 1;
-      padding: clamp(3rem, 8vw, 7rem) 0;
-    }
-    h1 { margin: 0; font: 400 clamp(3rem, 6.3vw, 6rem)/1.1 var(--serif); letter-spacing: -.055em; }
-    h1 em { display: block; color: var(--rust); }
-    .greeting { max-width: 31rem; margin: 1.4rem 0 1.85rem; color: #495c52; font-size: 1.08rem; }
-    /* A landscape postcard, printed in four bands of colour. */
-    figure {
-      position: relative;
-      margin: 0 2% 0 0;
-      padding: clamp(.7rem, 1.7vw, 1.3rem);
-      background: #fffdf5;
-      border: 1px solid #d9d3bd;
-      box-shadow: 5px 10px 0 #e5e0d0;
-      transform: rotate(2deg);
-    }
-    .landscape {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      aspect-ratio: 1.48;
-      background: linear-gradient(#e4d8b4, #ffdf9e);
-    }
-    .landscape::before {
-      content: "";
-      position: absolute;
-      width: 23%;
-      aspect-ratio: 1;
-      right: 17%;
-      top: 12%;
-      border-radius: 50%;
-      background: #cb623e;
-    }
-    .ridge { position: absolute; inset: 0; }
-    .distant {
-      background: #9ca998;
-      clip-path: polygon(0 51%, 12% 44%, 18% 47%, 29% 36%, 34% 37%, 42% 29%, 58% 44%, 64% 43%, 73% 52%, 88% 39%, 100% 43%, 100% 100%, 0 100%);
-    }
-    .middle {
-      background: #618779;
-      clip-path: polygon(0 62%, 18% 51%, 25% 52%, 36% 62%, 49% 66%, 55% 64%, 72% 49%, 80% 47%, 91% 37%, 100% 40%, 100% 100%, 0 100%);
-    }
-    .near {
-      background: repeating-linear-gradient(-20deg, #365d50 0 5px, #375f52 5px 7px);
-      clip-path: polygon(0 62%, 14% 66%, 28% 77%, 38% 79%, 52% 76%, 70% 68%, 81% 66%, 100% 52%, 100% 100%, 0 100%);
-    }
-    .landscape::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .16;
-      background: radial-gradient(#364b40 .65px, transparent .9px) 0 0 / 3px 3px;
-    }
-    figcaption { padding: .75rem .2rem 0; color: var(--rust); font: italic clamp(1.1rem, 2vw, 1.55rem) var(--serif); }
-    footer { padding: 1rem 0 1.3rem; border-top: 1px solid var(--rule); font-size: .88rem; color: #52635a; }
-    footer span:last-child { font: italic 1.25rem var(--serif); }
-    @media (max-width: 767.98px) {
-      figure { width: min(96%, 30rem); margin-inline: auto; }
-      h1 { font-size: clamp(3rem, 10vw, 4.8rem); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122644">
+<meta name="description" content="Explore option sensitivity, return volatility and market risk through DeltaQuant research notes and interactive financial models.">
+<link rel="icon" href="deltaquant-about.png">
+<title>DeltaQuant — Quantitative Research</title>
+<link rel="preload" href="fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Manrope";src:url("fonts/Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/Inter.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+ --sans:Inter,Arial,sans-serif;
+ --heading:Manrope,Arial,sans-serif;
+ --copy:clamp(16px,1.2vw,18px);
+ --subhead:clamp(24px,2.2vw,32px);
+ --section-space:clamp(44px,5.5vw,74px);
+ --text:#f9f7ef;--body:#c3cfe0;--accent:#ffcd70;--amber:#ffcb61;--gold:#dda640}
+*{box-sizing:border-box}
+body{margin:0;background:#122644;color:var(--text);font:var(--copy)/1.52 var(--sans)}
+p{color:var(--body);margin:16px 0;max-width:70ch;text-wrap:pretty}
+h1,h2,h3,summary{text-wrap:balance}
+dialog,input,output{font:inherit}
+.split>div, .hero>div{min-width:0}
+.split h2,#about h2{overflow-wrap:anywhere}
+output,dialog label{font-weight:500;font-variant-numeric:tabular-nums}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;background:none;border:0;padding:0}
+.wrap{width:min(1190px,88%);margin:auto}
+.row,nav,.brand,.actions{display:flex;align-items:center;justify-content:space-between}
+.navy{background:radial-gradient(ellipse at 76% 48%,#2a548e,transparent 50%),#122644;border-bottom:1px solid #5172a2}
+footer.navy{background:#0c1d38;color:#fff9ec}
+header{--bar:#122644;color:#fff7e8;border-bottom:1px solid #5172a2}
+header{position:relative;z-index:2;background:var(--bar)}
+header .row{min-height:94px;padding-block:10px}
+.brand{gap:12px;width:290px;max-width:calc(100% - 100px)}
+.brand svg{display:block;height:auto;flex:none}
+.brand svg{width:100%}
+#insight{border-bottom:1px solid #5172a2}
+#insight h3{margin-top:0}
+.menu{display:none}
+nav{gap:clamp(18px,2.4vw,36px);font-size:17.2125px;font-weight:600;color:inherit;white-space:nowrap}
+nav,.menu,.actions,article button,details a,#insight a{font-family:var(--heading)}
+nav .outline{font-size:14.7px;font-weight:600}
+@media(max-width:1190px){header .brand{width:244px}nav{gap:18px}nav .outline{padding:10px 12px;gap:10px}}
+nav a:hover,.navy a:hover,summary:hover,article button:hover{color:var(--accent)}
+.outline,.primary{display:inline-flex;align-items:center;gap:22px;border-radius:5px;font-weight:600;font-size:14px;padding:11px 20px}
+.outline{border:1px solid var(--gold);color:#ffda80}
+.navy header a:is(:hover,:focus-visible),header .menu:hover{color:#ffcf60}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:74px 0 82px}
+small{font:700 12px/1.5 var(--heading);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+em{color:var(--amber);font-style:normal}
+.eyebrow{display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:'';width:35px;height:2px;background:var(--gold)}
+h1,h2,h3{font-family:var(--heading);font-weight:700;letter-spacing:-.04em;line-height:1.14;margin:0}
+h1{font-weight:800;font-size:clamp(48px,6.1vw,82px);margin:22px 0}
+.hero p{max-width:470px;margin:0 0 34px}
+.actions{justify-content:flex-start;gap:28px;font-size:15px}
+.primary{background:linear-gradient(110deg,#ffda70,#f5ad23);color:#0b1628;padding:15px 22px}
+.navy .primary:hover{color:#0b1628;background:#ffe099}
+figure{margin:0 -5% 0 0;position:relative}
+canvas{display:block;width:100%}
+figcaption{text-align:center;font:600 11px/1.5 var(--sans);letter-spacing:1.2px;color:var(--body)}
+figcaption span{color:var(--accent)}
+section{padding:var(--section-space) 0;scroll-margin-top:10px}
+h2{font-size:clamp(32px,3.6vw,50px);margin:12px 0 28px;line-height:1.15}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+article{display:flex;flex-direction:column;align-items:flex-start;padding:34px;position:relative;border:1px solid #5172a2;border-radius:10px;background:#1e3c65;--ink:var(--accent)}
+article+article svg{color:#b9d8ff}
+article small,article button,article svg{color:var(--ink)}
+article svg{position:absolute;width:32%;top:24%;right:5%}
+h3,summary{font:700 var(--subhead)/1.25 var(--heading);letter-spacing:-.025em}
+h3{margin:14px 0}
+article p{width:63%;margin:0 0 24px}
+article button{margin-top:auto}
+article button,details a,#insight a,.actions a:not(.primary){color:var(--accent);font-size:15px;font-weight:bold;display:inline-flex;gap:18px;align-items:center}
+#blog{background:#1a375f}
+.split{display:grid;grid-template-columns:36% 1fr;gap:5%}
+details{border-top:1px solid #5172a2;padding:22px 0}
+details:last-child{border-bottom:1px solid #5172a2}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:15px;}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent)}
+details[open] summary:after{content:'−'}
+details a:hover,#insight a:hover,article button:hover{text-decoration:underline;text-underline-offset:4px}
+#about{
+  --content:min(88vw,940px);
+  --logo:clamp(74px,9vw,104px);
+  --extra:min(calc(var(--logo) * 1.08),calc((100vw - min(91vw,940px)) / 2));
+  width:calc(var(--content) + var(--extra));
+  margin-inline:auto;
+  padding:var(--section-space) 0;
+  display:grid;
+  grid-template-columns:calc(var(--logo) + var(--extra)) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(12px,3vw,38px)
+}
+@media(max-width:940px){#about{--content:91vw}}
+#about h2{margin-bottom:16px}
+#about p{margin:0}
+#about svg{width:100%;height:auto;display:block}
+
+footer{padding:32px 0;font-size:14px}
+dialog{width:min(470px,94%);border:none;border-radius:12px;color:inherit;background:#1e3c65;padding:28px}
+dialog h2{font-size:var(--subhead);margin:0}
+dialog button{font-size:30px;width:40px}
+dialog p{font-size:16px}
+dialog::backdrop{background:#020914cc}
+input{width:100%;margin:20px 0;accent-color:var(--text)}
+output{color:var(--accent)}
+@media(max-width:940px){
+.wrap{width:91%}nav{gap:20px}.hero{grid-template-columns:52% 48%}.actions{gap:15px}
+article{padding:22px}article p{width:65%}article svg{right:2%;width:30%;top:38%}
+}
+@media(max-width:760px){
+.hero,.cards,.split{grid-template-columns:1fr;gap:0}.hero{padding:44px 0 36px}
+h1{font-size:clamp(36px,12vw,72px)}.hero p{margin-bottom:24px}
+figure{margin:20px auto 0;width:min(100%,490px)}figcaption{font-size:9px;letter-spacing:.5px}
+.primary{padding:13px;gap:10px}.actions{font-size:14px;flex-wrap:wrap;gap:20px}
+.cards{gap:16px}
+}
+@media(max-width:1090px){
+header .row{min-height:80px}
+.brand{width:244px;gap:7px}
+.menu{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:600;min-height:44px}
+.menu:after{content:'';width:20px;height:7px;border-block:2px solid}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--bar);padding:10px 4.5% 20px;box-shadow:0 12px 18px #281d0a18}
+.menu[aria-expanded=true]+nav{display:grid;grid-template-columns:1fr;gap:0}
+nav a,nav .outline{padding:12px 0;border:none;border-top:1px solid #ffffff29;border-radius:0}
+}
+@media(max-width:540px){#about h2{font-size:clamp(24px,6.5vw,32px)}#about small{letter-spacing:1px}.actions a:not(.primary){font-size:14px}}
+header.light,header.light .outline{color:#44270d}
+.navy header.light a:hover,header.light .menu:hover{color:#814300}
+</style>
 </head>
-<body>
-  <div class="page">
-    <header>
-      <div class="identity"><span class="seal" aria-hidden="true">PC</span> Văn Phi Cảnh</div>
-    </header>
-    <main class="row g-0 align-items-center">
-      <section class="col-12 col-md-6 pe-md-4" aria-labelledby="hello">
-        <h1 id="hello">Văn Phi Cảnh <em>Xin Chào!</em></h1>
-        <p class="greeting">Cảm ơn bạn đã ghé chơi.</p>
-      </section>
-      <div class="col-12 col-md-6">
-      <figure>
-        <div class="landscape" role="img" aria-label="Mặt trời màu cam trên những dãy núi xanh nối tiếp nhau">
-          <span class="ridge distant"></span>
-          <span class="ridge middle"></span>
-          <span class="ridge near"></span>
-        </div>
-        <figcaption>Chúc bạn một ngày an lành</figcaption>
-      </figure>
-      </div>
-    </main>
-    <footer><span>Thân mến,</span><span>Phi Cảnh</span></footer>
-  </div>
-</body>
-</html>
+<body id="home">
+<div class="navy">
+<header><div class="wrap row">
+<a class="brand" href="#home" aria-label="DeltaQuant — Quantitative Research">
+<svg viewBox="0 0 2172 724" overflow="hidden" role="img" aria-label="DeltaQuant — Quantitative Research"><image href="deltaquant-header.png" width="2172" height="724"/></svg></a>
+<button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+<nav id="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#models">Models</a><a href="#research">Research</a><a href="#insight">Insight</a>
+<a class="outline" href="#about">About DeltaQuant</a></nav>
+</div></header>
+<script>
+const previewColor = new URLSearchParams(location.search).get('header')
+if (['241710', '352218', '0B1628', '251435', '3B0D18', '101010', '211D16', 'F5E6CB'].includes(previewColor)) {
+ const bar = document.querySelector('header')
+ bar.style.setProperty('--bar','#'+previewColor)
+ bar.classList.toggle('light',previewColor==='F5E6CB')
+}
+</script>
+<main class="wrap hero">
+<div><small class="eyebrow">Options &amp; Volatility</small>
+<h1>Quantitative<br><em>Intelligence</em></h1>
+<p>DeltaQuant studies how option prices respond to changes in share prices and how volatility affects the distribution of daily returns.</p>
+<div class="actions"><a class="primary" href="#research">Read research</a><a href="#models">Explore models</a></div></div>
+<figure><canvas width="1500" height="1050" aria-label="Simulated implied volatility surface by strike price and time to expiration"></canvas>
+<figcaption><span>FIG. 01</span> &nbsp; / &nbsp; IMPLIED VOLATILITY SURFACE · SIMULATION</figcaption></figure>
+</main></div>
+<section class="wrap" id="models">
+<small class="eyebrow">Analytical tools</small><h2>Interactive models</h2>
+<div class="cards">
+<article id="delta"><small>01 &nbsp; / &nbsp; Options</small><h3>DeltaQuant</h3><p>Estimate a call option’s price after a change in the underlying asset’s price.</p><button>Open model</button></article>
+<article id="sigma"><small>02 &nbsp; / &nbsp; Volatility</small><h3>SigmaQuant</h3><p>See how volatility changes the spread of daily returns around the same mean.</p><button>Open model</button></article>
+</div></section>
+<div id="blog"><section id="research" class="wrap split">
+<div><small class="eyebrow">Model assumptions</small><h2>Research notes</h2></div>
+<div>
+<details open><summary>What does a delta of 0.60 mean?</summary>
+<p>Suppose a call option costs $5.00 per share and has a delta of 0.60. If the underlying share price rises by $1.00, the estimated option price rises by $0.60 to $5.60, all else equal.</p>
+<p>Delta measures how sensitive the option price is to a small move in the share price. The model holds delta constant. In practice, delta can change as the share price moves, so the estimate can become less accurate for larger moves.</p>
+<a href="#delta">Try this example in DeltaQuant</a></details>
+<details><summary>What does one standard deviation tell us?</summary>
+<p>Assume daily returns follow a normal distribution with a mean of 0% and a standard deviation of 1%. The probability of a daily return between −1% and +1% is approximately 68.27%.</p>
+<p>With a standard deviation of 2%, the same probability covers a wider interval, from −2% to +2%. The mean stays at 0%. The 68.27% figure depends on the normal distribution assumption and can differ for actual market returns.</p>
+<a href="#sigma">Compare volatility levels in SigmaQuant</a></details>
+</div></section></div>
+<section id="insight" class="wrap split">
+<div><small class="eyebrow">Portfolio insight</small><h2>Compounding</h2></div>
+<div><h3>Why can a zero average return still leave you with a loss?</h3>
+<p>Portfolio A gains 1% on the first day and loses 1% on the second. Portfolio B gains 5% and then loses 5%. Both have an arithmetic average daily return of 0%.</p>
+<p>Start each portfolio with VND 100 million. After its 5% gain, B holds VND 105 million. Its 5% loss then costs VND 5.25 million, more than the VND 5 million it gained.</p><p>After two days, A holds VND 99.99 million and B holds VND 99.75 million. The VND 240,000 difference comes from compounding. Each day’s return applies to the previous day’s closing balance.</p>
+<a href="#sigma">Explore volatility in SigmaQuant</a></div>
+</section>
+<section id="about" class="wrap"><svg viewBox="0 0 1199 1312" overflow="hidden" role="img" aria-label="DeltaQuant — Quantitative Research"><image href="deltaquant-about.png" width="1199" height="1312"/></svg>
+<div><small class="eyebrow">About DeltaQuant</small><h2>Our research approach</h2><p>DeltaQuant explores market risk through simple, testable examples. Each research note explains the assumptions behind a model, works through a calculation and shows how the result changes when you adjust one input.</p></div></section>
+<footer class="navy"><div class="wrap row"><span>© DeltaQuant</span><a href="#home">Back to top</a></div></footer>
+<dialog aria-labelledby="model-title"><div class="row"><h2 id="model-title"></h2><button aria-label="Close">×</button></div><p></p><canvas width="800" height="340"></canvas><label for="slider"></label><input id="slider" type="range"><output></output><p></p></dialog>
+<script>
+const menu=document.querySelector('.menu')
+function toggleMenu(open){menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
+document.addEventListener('click',event=>{if(!menu.contains(event.target)) toggleMenu(false)})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}
+})
+
+document.fonts.load('500 13px Inter').catch(()=>{}).then(()=>{
+const ctx=document.querySelector('canvas').getContext('2d')
+ctx.scale(2,2);ctx.translate(15,20)
+function point(x,y,z=0){return [360+207*x-137*y,315+62*x+82*y-z]}
+function line(points,color,width=1,fill=false){
+ ctx.beginPath();points.forEach(p=>ctx.lineTo(...p));ctx.strokeStyle=color;ctx.lineWidth=width
+ if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.stroke()
+}
+for(let i=-10;i<=10;i++){
+ let t=i/10
+ line([point(t,-1),point(t,1)],'#8faed555',.7)
+ line([point(-1,t),point(1,t)],'#8faed555',.7)
+}
+ctx.font='500 13px Inter, Arial';ctx.fillStyle='#d6dfef'
+ctx.fillText('σ',9,84);ctx.fillText('K',580,413);ctx.fillText('T',165,432)
+line([[16,90],point(-1,1),point(1,1),point(1,-1)],'#89a3c3',.8)
+function surface(x,y){
+ const z=65+212*Math.exp(-3.6*(x-.32*y+.18)**2-2.5*(y+.24)**2)+42*Math.sin(3*x+2*y)+35*y*y
+ return point(x,y,z)
+}
+for(let j=0;j<54;j++){
+ let y=j/27-1
+ for(let i=0;i<66;i++){
+ let x=i/33-1,a=x+1/33,b=y+1/27
+ line([surface(x,y),surface(a,y),surface(a,b),surface(x,b),surface(x,y)],'#ffcc63',.76,'#1b3c64')
+ }}
+})
+const dialog=document.querySelector('dialog'), slider=document.querySelector('input'),g=dialog.querySelector('canvas').getContext('2d')
+const curve=(mode,x,s=1)=>mode?Math.exp(-x*x/(2*s*s))/s:0.5+0.15*x
+document.querySelectorAll('article').forEach((card,m)=>{
+ let path=Array.from({length:101},(_,i)=>i*1.8+','+(114-96*curve(m,(i-50)/15))).join(' ')
+ card.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 180 130" aria-hidden="true"><path d="M0 114H180M90 0V120M0 66H180" stroke="#ccc" stroke-dasharray="3 4"/><polygon points="0,114 ${path} 180,114" fill="currentColor" opacity=".08"/><polyline points="${path}" stroke="currentColor" stroke-width="2" fill="none"/></svg>`)
+ card.querySelector('button').onclick=()=>{
+ dialog.querySelector('h2').textContent=card.querySelector('h3').textContent
+ dialog.querySelector('p').textContent=m?'The model assumes normally distributed daily returns with a mean of 0%. The shaded area spans one standard deviation on either side of the mean.':'The call starts at $5.00 per share. Adjust the share price change below to estimate the new option price using a fixed delta of 0.60.'
+ dialog.querySelector('canvas').setAttribute('aria-label',m?'Normal probability density by daily return (%)':'Estimated call price per share versus change in share price (USD)')
+ slider.min=m?1:-5;slider.max=5;slider.step=.1;slider.value=m?2:1
+ slider.oninput=()=>{
+ let v=Number(slider.value),fmt=x=>x.toFixed(2)
+ dialog.querySelector('label').textContent=m?'Standard deviation σ = '+fmt(v)+'%':'Share price change (USD) = '+fmt(v)
+ dialog.querySelector('output').textContent=m?'One standard deviation: −'+fmt(v)+'% to +'+fmt(v)+'%':'Estimated call price ≈ $'+fmt(5+.6*v)
+ dialog.querySelector('p:last-child').textContent=m?'Under this assumption, the probability of a daily return within the shaded range is approximately 68.27%.':'Price estimate (USD) = 5.00 + 0.60 × ('+fmt(v)+'). Larger price moves can make this estimate less accurate.'
+ g.clearRect(0,0,800,340);g.lineWidth=4;g.strokeStyle=m?'#b9d8ff':'#ffcc63';g.font='500 24px Inter, Arial'
+ const y=x=>m?280-250*curve(1,x,v):155-24*x
+ g.beginPath()
+ for(let i=0;i<=700;i++){
+ let x=(i-350)/(m?35:70)
+ g.lineTo(i+50,y(x))
+ if(m?Math.abs(x)<=v:x<=v){g.fillStyle=m?'#324d70':'#66502d';g.fillRect(i+50,y(x),1,280-y(x))}
+ }
+ g.stroke();g.fillStyle='#c6d4e8';g.fillRect(50,280,700,2)
+ if(!m){g.beginPath();g.arc(400+70*v,y(v),10,0,7);g.fill()}
+ g.textAlign='center';[-1,0,1].forEach(k=>g.fillText(m?k*10+'%':k*5,400+k*350,318))
+ }
+ slider.oninput();dialog.showModal()
+ }
+})
+dialog.querySelector('button').onclick=()=>dialog.close()
+</script></body></html>
